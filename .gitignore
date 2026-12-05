@@ -37,3 +37,7 @@ build/
 *.key
 .env
 *.pub
+
+### Markdown ###
+*.md
+!README.md

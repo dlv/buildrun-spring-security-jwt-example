@@ -1,4 +1,4 @@
-package tech.buildrun.springsecurity.controller;
+package tech.buildrun.springsecurity.controller.token;
 
 
 import org.springframework.http.ResponseEntity;
@@ -10,8 +10,8 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import tech.buildrun.springsecurity.controller.dto.LoginRequest;
-import tech.buildrun.springsecurity.controller.dto.LoginResponse;
+import tech.buildrun.springsecurity.controller.token.dto.LoginRequest;
+import tech.buildrun.springsecurity.controller.token.dto.LoginResponse;
 import tech.buildrun.springsecurity.entities.Role;
 import tech.buildrun.springsecurity.repository.UserRepository;
 
@@ -45,6 +45,7 @@ public class TokenController {
         var scopes = user.get().getRoles()
                 .stream()
                 .map(Role::getName)
+                .map(String::toUpperCase)
                 .collect(Collectors.joining(" "));
 
         var claims = JwtClaimsSet.builder()
